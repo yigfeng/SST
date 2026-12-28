@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  This repository contains the <a href="./data/">experimental results</a> and the <a href="./scripts/generate_figures.py">script for reproducing the figures</a> in the paper.
+  This repository contains the <a href="./data/">experimental results.</a> 
 </p>
 
 <p align="center">
