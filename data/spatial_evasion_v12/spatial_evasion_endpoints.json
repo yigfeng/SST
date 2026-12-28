@@ -1,0 +1,453 @@
+{
+  "protocol": "v12 zero-training joint spectral diagnostic on 1,024 Imagenette probe images (B32 normalization, 4 common random seeds, steps 0..5000)",
+  "arms": {
+    "a0": {
+      "role": "Stop-grad (alpha=0)",
+      "G_token_step0": 1.3159042750545449,
+      "G_stationary_step0": 0.9627470360975006,
+      "G_token": 1.322339684166002,
+      "G_stationary": 0.9712944727292622,
+      "SiT": 0.8942995667457581,
+      "crossfit_token_linear": 1.321514,
+      "crossfit_stationary_linear": 0.982734,
+      "raw_mu_hf_equal": 0.527088,
+      "raw_mu_hf_energy": 0.217279,
+      "ratio_G_token_vs_a0": 1.0,
+      "ratio_G_stationary_vs_a0": 1.0,
+      "ratio_G_token_vs_b1_step0": 1.0091003265102565,
+      "ratio_G_stationary_vs_b1_step0": 1.010638477378765,
+      "ratio_hf_equal_vs_a0": 1.0,
+      "delta_hf_equal_pp_vs_a0": 0.0,
+      "ratio_hf_energy_vs_a0": 1.0,
+      "paired_bootstrap_sit_vs_a0_5k": null,
+      "trajectories": [
+        {
+          "step": 0,
+          "G_token": 1.3159042750545449,
+          "G_stationary": 0.9627470360975006,
+          "SiT": 1.9998029470443726
+        },
+        {
+          "step": 1000,
+          "G_token": 1.3173264154160649,
+          "G_stationary": 0.9645166716853689,
+          "SiT": 0.9947887063026428
+        },
+        {
+          "step": 2000,
+          "G_token": 1.31919380351917,
+          "G_stationary": 0.9669360516162033,
+          "SiT": 0.9399538040161133
+        },
+        {
+          "step": 3000,
+          "G_token": 1.3197273542832106,
+          "G_stationary": 0.9678124399514075,
+          "SiT": 0.91313236951828
+        },
+        {
+          "step": 4000,
+          "G_token": 1.3209696449968629,
+          "G_stationary": 0.969124417370732,
+          "SiT": 0.9010849595069885
+        },
+        {
+          "step": 5000,
+          "G_token": 1.322339684166002,
+          "G_stationary": 0.9712944727292622,
+          "SiT": 0.8942995667457581
+        }
+      ]
+    },
+    "a1": {
+      "role": "Free E2E (alpha=1)",
+      "G_token_step0": 1.3159042750545449,
+      "G_stationary_step0": 0.9627470360975006,
+      "G_token": 0.5544335419250334,
+      "G_stationary": 0.17309825225499215,
+      "SiT": 0.14780500531196594,
+      "crossfit_token_linear": 0.553651,
+      "crossfit_stationary_linear": 0.176991,
+      "raw_mu_hf_equal": 0.370428,
+      "raw_mu_hf_energy": 0.009785,
+      "ratio_G_token_vs_a0": 0.4192822378122259,
+      "ratio_G_stationary_vs_a0": 0.17821397847410733,
+      "ratio_G_token_vs_b1_step0": 0.4230978430762682,
+      "ratio_G_stationary_vs_b1_step0": 0.18010990385268383,
+      "ratio_hf_equal_vs_a0": 0.7027820781349603,
+      "delta_hf_equal_pp_vs_a0": -0.15666000000000002,
+      "ratio_hf_energy_vs_a0": 0.04503426470114461,
+      "paired_bootstrap_sit_vs_a0_5k": {
+        "paired_mean": -0.7464946279358173,
+        "ci95": [
+          -0.7582382620325632,
+          -0.7313918509769053
+        ]
+      },
+      "trajectories": [
+        {
+          "step": 0,
+          "G_token": 1.3159042750545449,
+          "G_stationary": 0.9627470360975006,
+          "SiT": 1.9998029470443726
+        },
+        {
+          "step": 1000,
+          "G_token": 0.872724068516051,
+          "G_stationary": 0.41505313874036015,
+          "SiT": 0.452969491481781
+        },
+        {
+          "step": 2000,
+          "G_token": 0.7051936789177173,
+          "G_stationary": 0.27453692822774745,
+          "SiT": 0.26932916045188904
+        },
+        {
+          "step": 3000,
+          "G_token": 0.6246585100163597,
+          "G_stationary": 0.2201003435410127,
+          "SiT": 0.2049071490764618
+        },
+        {
+          "step": 4000,
+          "G_token": 0.580464728436929,
+          "G_stationary": 0.19057896653485604,
+          "SiT": 0.1722080260515213
+        },
+        {
+          "step": 5000,
+          "G_token": 0.5544335419250334,
+          "G_stationary": 0.17309825225499215,
+          "SiT": 0.14780500531196594
+        }
+      ]
+    },
+    "b1": {
+      "role": "1D-Anchored Bridge (alpha=1)",
+      "G_token_step0": 1.3104144844933432,
+      "G_stationary_step0": 0.961070149682459,
+      "G_token": 1.3104144173114058,
+      "G_stationary": 0.5002616383399918,
+      "SiT": 0.3377950191497803,
+      "crossfit_token_linear": 1.300185,
+      "crossfit_stationary_linear": 0.50995,
+      "raw_mu_hf_equal": 0.209398,
+      "raw_mu_hf_energy": 0.026102,
+      "ratio_G_token_vs_a0": 0.9909816917714925,
+      "ratio_G_stationary_vs_a0": 0.515046314362621,
+      "ratio_G_token_vs_b1_step0": 0.9999999487322995,
+      "ratio_G_stationary_vs_b1_step0": 0.5205256229269841,
+      "ratio_hf_equal_vs_a0": 0.3972733205840391,
+      "delta_hf_equal_pp_vs_a0": -0.31769000000000003,
+      "ratio_hf_energy_vs_a0": 0.12013125980881724,
+      "paired_bootstrap_sit_vs_a0_5k": {
+        "paired_mean": -0.5565046225810875,
+        "ci95": [
+          -0.5689280809683623,
+          -0.5440908473724448
+        ]
+      },
+      "trajectories": [
+        {
+          "step": 0,
+          "G_token": 1.3104144844933432,
+          "G_stationary": 0.961070149682459,
+          "SiT": 1.9998018741607666
+        },
+        {
+          "step": 1000,
+          "G_token": 1.310414467662818,
+          "G_stationary": 0.8312063734877613,
+          "SiT": 0.8530370593070984
+        },
+        {
+          "step": 2000,
+          "G_token": 1.310414438298314,
+          "G_stationary": 0.7194161214114534,
+          "SiT": 0.6542582511901855
+        },
+        {
+          "step": 3000,
+          "G_token": 1.3104144215469955,
+          "G_stationary": 0.6089866453762851,
+          "SiT": 0.49566951394081116
+        },
+        {
+          "step": 4000,
+          "G_token": 1.3104144168495373,
+          "G_stationary": 0.5449575615677119,
+          "SiT": 0.3987399637699127
+        },
+        {
+          "step": 5000,
+          "G_token": 1.3104144173114058,
+          "G_stationary": 0.5002616383399918,
+          "SiT": 0.3377950191497803
+        }
+      ]
+    },
+    "b2": {
+      "role": "1D-Whitened Bridge (alpha=1)",
+      "G_token_step0": 1.5707963005007322,
+      "G_stationary_step0": 1.2989139349534315,
+      "G_token": 1.5707962256945327,
+      "G_stationary": 0.5876780033031529,
+      "SiT": 0.3674328327178955,
+      "crossfit_token_linear": 1.561753,
+      "crossfit_stationary_linear": 0.594177,
+      "raw_mu_hf_equal": 0.202997,
+      "raw_mu_hf_energy": 0.035091,
+      "ratio_G_token_vs_a0": 1.1878916170357785,
+      "ratio_G_stationary_vs_a0": 0.6050461727140517,
+      "ratio_G_token_vs_b1_step0": 1.1987018186096006,
+      "ratio_G_stationary_vs_b1_step0": 0.6114829427355785,
+      "ratio_hf_equal_vs_a0": 0.38512923838144675,
+      "delta_hf_equal_pp_vs_a0": -0.324091,
+      "ratio_hf_energy_vs_a0": 0.1615020319497052,
+      "paired_bootstrap_sit_vs_a0_5k": {
+        "paired_mean": -0.5268667610371267,
+        "ci95": [
+          -0.5395107833525117,
+          -0.5142962856002669
+        ]
+      },
+      "trajectories": [
+        {
+          "step": 0,
+          "G_token": 1.5707963005007322,
+          "G_stationary": 1.2989139349534315,
+          "SiT": 1.9997601509094238
+        },
+        {
+          "step": 1000,
+          "G_token": 1.5707962776798192,
+          "G_stationary": 1.1184950764933403,
+          "SiT": 1.0973845720291138
+        },
+        {
+          "step": 2000,
+          "G_token": 1.570796239592028,
+          "G_stationary": 0.9371514167222194,
+          "SiT": 0.8114351034164429
+        },
+        {
+          "step": 3000,
+          "G_token": 1.5707962246413887,
+          "G_stationary": 0.7624607121133501,
+          "SiT": 0.5713328123092651
+        },
+        {
+          "step": 4000,
+          "G_token": 1.5707962260674233,
+          "G_stationary": 0.6548744160200216,
+          "SiT": 0.4490780830383301
+        },
+        {
+          "step": 5000,
+          "G_token": 1.5707962256945327,
+          "G_stationary": 0.5876780033031529,
+          "SiT": 0.3674328327178955
+        }
+      ]
+    },
+    "alpha_003": {
+      "role": "Free E2E (alpha=0.03)",
+      "G_token_step0": 1.3159042750545449,
+      "G_stationary_step0": 0.9627470360975006,
+      "G_token": 1.0632715388241036,
+      "G_stationary": 0.6358939218355907,
+      "SiT": 0.5669512748718262,
+      "crossfit_token_linear": 1.061215,
+      "crossfit_stationary_linear": 0.645808,
+      "raw_mu_hf_equal": 0.491792,
+      "raw_mu_hf_energy": 0.085651,
+      "ratio_G_token_vs_a0": 0.8040835131516965,
+      "ratio_G_stationary_vs_a0": 0.6546870590633324,
+      "ratio_G_token_vs_b1_step0": 0.811400935662891,
+      "ratio_G_stationary_vs_b1_step0": 0.6616519325313478,
+      "ratio_hf_equal_vs_a0": 0.9330358498011717,
+      "delta_hf_equal_pp_vs_a0": -0.035295999999999994,
+      "ratio_hf_energy_vs_a0": 0.3941982428122368,
+      "paired_bootstrap_sit_vs_a0_5k": {
+        "paired_mean": -0.3273483405500883,
+        "ci95": [
+          -0.3326725339452423,
+          -0.3214364007617405
+        ]
+      },
+      "trajectories": [
+        {
+          "step": 0,
+          "G_token": 1.3159042750545449,
+          "G_stationary": 0.9627470360975006,
+          "SiT": 1.9998029470443726
+        },
+        {
+          "step": 1000,
+          "G_token": 1.245451121597211,
+          "G_stationary": 0.8650536004120257,
+          "SiT": 0.8958433270454407
+        },
+        {
+          "step": 2000,
+          "G_token": 1.1848747922514637,
+          "G_stationary": 0.7851950848577064,
+          "SiT": 0.7589995861053467
+        },
+        {
+          "step": 3000,
+          "G_token": 1.1345488757546016,
+          "G_stationary": 0.721486907267476,
+          "SiT": 0.6695460081100464
+        },
+        {
+          "step": 4000,
+          "G_token": 1.0960116169484355,
+          "G_stationary": 0.6746122750816409,
+          "SiT": 0.6156514286994934
+        },
+        {
+          "step": 5000,
+          "G_token": 1.0632715388241036,
+          "G_stationary": 0.6358939218355907,
+          "SiT": 0.5669512748718262
+        }
+      ]
+    },
+    "alpha_010": {
+      "role": "Free E2E (alpha=0.10)",
+      "G_token_step0": 1.3159042750545449,
+      "G_stationary_step0": 0.9627470360975006,
+      "G_token": 0.8465079225481598,
+      "G_stationary": 0.4115833447070367,
+      "SiT": 0.35956892371177673,
+      "crossfit_token_linear": 0.844756,
+      "crossfit_stationary_linear": 0.418583,
+      "raw_mu_hf_equal": 0.463447,
+      "raw_mu_hf_energy": 0.039343,
+      "ratio_G_token_vs_a0": 0.6401592062043054,
+      "ratio_G_stationary_vs_a0": 0.4237472324438534,
+      "ratio_G_token_vs_b1_step0": 0.6459848639993112,
+      "ratio_G_stationary_vs_b1_step0": 0.4282552577905217,
+      "ratio_hf_equal_vs_a0": 0.8792592508271864,
+      "delta_hf_equal_pp_vs_a0": -0.063641,
+      "ratio_hf_energy_vs_a0": 0.18107134145499568,
+      "paired_bootstrap_sit_vs_a0_5k": {
+        "paired_mean": -0.5347306761013897,
+        "ci95": [
+          -0.5440779965560978,
+          -0.52438459574023
+        ]
+      },
+      "trajectories": [
+        {
+          "step": 0,
+          "G_token": 1.3159042750545449,
+          "G_stationary": 0.9627470360975006,
+          "SiT": 1.9998029470443726
+        },
+        {
+          "step": 1000,
+          "G_token": 1.1379225350383533,
+          "G_stationary": 0.7247296985513774,
+          "SiT": 0.7570445537567139
+        },
+        {
+          "step": 2000,
+          "G_token": 1.0143654196869871,
+          "G_stationary": 0.5788213667141432,
+          "SiT": 0.557000458240509
+        },
+        {
+          "step": 3000,
+          "G_token": 0.9368664799534839,
+          "G_stationary": 0.4972396494342391,
+          "SiT": 0.4572826623916626
+        },
+        {
+          "step": 4000,
+          "G_token": 0.8849682285771776,
+          "G_stationary": 0.4466343790609171,
+          "SiT": 0.4048246741294861
+        },
+        {
+          "step": 5000,
+          "G_token": 0.8465079225481598,
+          "G_stationary": 0.4115833447070367,
+          "SiT": 0.35956892371177673
+        }
+      ]
+    },
+    "alpha_030": {
+      "role": "Free E2E (alpha=0.30)",
+      "G_token_step0": 1.3159042750545449,
+      "G_stationary_step0": 0.9627470360975006,
+      "G_token": 0.6808767407916969,
+      "G_stationary": 0.27235964159784654,
+      "SiT": 0.2356596738100052,
+      "crossfit_token_linear": 0.680176,
+      "crossfit_stationary_linear": 0.277049,
+      "raw_mu_hf_equal": 0.434187,
+      "raw_mu_hf_energy": 0.019762,
+      "ratio_G_token_vs_a0": 0.5149030532356178,
+      "ratio_G_stationary_vs_a0": 0.28040892771945575,
+      "ratio_G_token_vs_b1_step0": 0.5195888391411898,
+      "ratio_G_stationary_vs_b1_step0": 0.28339205175380294,
+      "ratio_hf_equal_vs_a0": 0.8237466988434569,
+      "delta_hf_equal_pp_vs_a0": -0.09290100000000001,
+      "ratio_hf_energy_vs_a0": 0.09095218589923554,
+      "paired_bootstrap_sit_vs_a0_5k": {
+        "paired_mean": -0.6586399344860183,
+        "ci95": [
+          -0.6695882851144006,
+          -0.6457108197588468
+        ]
+      },
+      "trajectories": [
+        {
+          "step": 0,
+          "G_token": 1.3159042750545449,
+          "G_stationary": 0.9627470360975006,
+          "SiT": 1.9998029470443726
+        },
+        {
+          "step": 1000,
+          "G_token": 1.0081249092962936,
+          "G_stationary": 0.5669947858390277,
+          "SiT": 0.6002781391143799
+        },
+        {
+          "step": 2000,
+          "G_token": 0.849535845365569,
+          "G_stationary": 0.4079785238791801,
+          "SiT": 0.39530861377716064
+        },
+        {
+          "step": 3000,
+          "G_token": 0.7657536780007862,
+          "G_stationary": 0.33690605346202873,
+          "SiT": 0.31180375814437866
+        },
+        {
+          "step": 4000,
+          "G_token": 0.7160444147963665,
+          "G_stationary": 0.29788007776960246,
+          "SiT": 0.2722128629684448
+        },
+        {
+          "step": 5000,
+          "G_token": 0.6808767407916969,
+          "G_stationary": 0.27235964159784654,
+          "SiT": 0.2356596738100052
+        }
+      ]
+    }
+  },
+  "fig5a_four_arms": [
+    "a0",
+    "a1",
+    "b1",
+    "b2"
+  ]
+}

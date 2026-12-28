@@ -1,0 +1,39 @@
+{
+  "release": "LatentSpectrum aggregate results",
+  "scope": "sanitized aggregate metrics and plot inputs",
+  "files": {
+    "fig2_theory_and_spectra": [
+      "prop32_metastable_params.json",
+      "tail_collapse_dose_spectra.json",
+      "tail_collapse_dose_spectra.csv",
+      "frozen_vae_goodhart_v10.json",
+      "frozen_vae_goodhart_v10.csv"
+    ],
+    "imagenet1k_400k": [
+      "primary_50k_endpoints_per_seed.csv",
+      "primary_50k_summary_and_decomp.json",
+      "training_loss_windows_400k.json",
+      "training_stability_health.csv",
+      "trajectory_10k_checkpoints.csv",
+      "trajectory_10k_summary.json"
+    ],
+    "imagenette_cross_vae": [
+      "cross_vae_per_seed.csv",
+      "cross_vae_summary.json",
+      "robustness_cfg_sampler_v22.csv"
+    ],
+    "factorial_2x2": [
+      "factorial_2x2_paired_diffs.csv",
+      "factorial_2x2_per_seed_runs.csv",
+      "factorial_2x2_summary.json"
+    ],
+    "spatial_evasion_v12": [
+      "spatial_evasion_endpoints.csv",
+      "spatial_evasion_endpoints.json"
+    ],
+    "public_vaes": [
+      "public_vaes_spectral_audit.csv",
+      "public_vaes_spectral_audit.json"
+    ]
+  }
+}

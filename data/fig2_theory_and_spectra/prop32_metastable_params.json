@@ -1,0 +1,13 @@
+{
+  "proposition": "Proposition 3.2 (Local-vs.-Global Metastability Gap)",
+  "C": 16,
+  "beta_star": 1.5707963267948966,
+  "beta_cross_C": 2.670353755551324,
+  "beta_cross_over_beta_star": 1.7,
+  "plotted_beta_multipliers": [
+    0.8,
+    1.2,
+    1.85
+  ],
+  "formula": "F_beta(s) = sum_i [(pi/2)*sqrt(s_i) + beta/(1+s_i)], trace sum_i s_i = C"
+}

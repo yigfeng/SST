@@ -1,0 +1,13 @@
+architecture,checkpoint_key,label,channels,matrix_view,effective_rank_per_channel,lambda_min_normalized,top_mode_share,noise_fraction
+f8d4,sd_initial,Initial (REPA-E/sdvae),4,covariance,0.857756,0.501687,0.489554,6.631980e-08
+f8d4,sd_initial,Initial (REPA-E/sdvae),4,correlation,0.894912,0.458091,0.434258,
+f8d4,sd_e2e,REPA-E 400k (stop-grad),4,covariance,0.971358,0.738768,0.343783,1.134420e-03
+f8d4,sd_e2e,REPA-E 400k (stop-grad),4,correlation,0.973388,0.716204,0.335560,
+f8d4,genfirst_f8d4,GenFirst 600k (diff-grad),4,covariance,0.906211,0.542037,0.442164,2.097009e-03
+f8d4,genfirst_f8d4,GenFirst 600k (diff-grad),4,correlation,0.917549,0.587397,0.430948,
+f16d32,va_initial,Initial (REPA-E/vavae),32,covariance,0.699706,0.034385,0.104411,3.812317e-10
+f16d32,va_initial,Initial (REPA-E/vavae),32,correlation,0.718795,0.037386,0.094103,
+f16d32,va_repae_e2e,REPA-E 400k (stop-grad),32,covariance,0.665973,0.166685,0.150548,3.983264e-03
+f16d32,va_repae_e2e,REPA-E 400k (stop-grad),32,correlation,0.663529,0.168816,0.154244,
+f16d32,genfirst_f16d32,GenFirst 600k (frozen-dec.),32,covariance,0.584290,0.127235,0.185684,1.663318e-02
+f16d32,genfirst_f16d32,GenFirst 600k (frozen-dec.),32,correlation,0.588635,0.127191,0.186394,
