@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19"><meta name="color-scheme" content="dark">
+<title>The Spectral Shortcut Trap: Why End-to-End Latent Diffusion Lowers Loss but Hurts Generation</title>
+<meta name="description" content="Why can a lower flow loss come with worse image generation? Explore the geometry of spectral collapse and a reversible test on the same frozen VAE.">
+<meta property="og:title" content="The Spectral Shortcut Trap"><meta property="og:description" content="Why End-to-End Latent Diffusion Lowers Loss but Hurts Generation"><meta property="og:image" content="https://yigfeng.github.io/SST/assets/film.png">
+<meta name="citation_title" content="The Spectral Shortcut Trap: Why End-to-End Latent Diffusion Lowers Loss but Hurts Generation">
+<meta name="citation_author" content="Yigui Feng">
+<meta name="citation_author" content="Mingzhe Liu">
+<meta name="citation_author" content="Junhan Sun">
+<meta name="citation_author" content="Yaojie Shen">
+<meta name="citation_author" content="Zhengxian Chen">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_arxiv_id" content="2612.44225">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.44225">
+<link rel="alternate" type="application/pdf" href="https://arxiv.org/pdf/2612.44225">
+<link rel="icon" href="assets/spectrum.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="particles.js"></script><script defer src="page.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.14c-3.23.7-3.91-1.37-3.91-1.37-.52-1.35-1.28-1.7-1.28-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.71 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08.75.82 1.2 1.85 1.2 3.12 0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.15v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5c0-1 1-1.5 1.8-1l12 7.5a1.2 1.2 0 0 1 0 2l-12 7.5c-.8.5-1.8 0-1.8-1z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7.8 5v14M16.2 5v14" stroke-width="3.2"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path d="M3 6h7v7q0 5-6 6l-1-2q4-1 4-4H3zm11 0h7v7q0 5-6 6l-1-2q4-1 4-4h-4z"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.4" ry="9.6"/><path d="M3 12h18"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M16 5V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v11m-4-4 4 4 4-4"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M5 6.5a9 9 0 1 1-1 9M5 2v5h5"/></symbol>
+</svg>
+<a class="skip" href="#overview">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="#overview"><img src="assets/spectrum.svg" alt="" width="43" height="34"><span>Spectral Shortcut</span></a>
+<nav id="links" aria-label="Sections"><a href="#overview" class="current" data-zh="概览">Overview</a><a href="#film" data-zh="视频">Video</a><a href="#geometry" data-zh="几何">Geometry</a><a href="#method" data-zh="方法">Method</a><a href="#results" data-zh="结果">Results</a><a href="#citation" data-zh="引用">Citation</a></nav>
+<div class="nav-end"><button id="language" aria-label="切换为中文"><svg><use href="#globe"/></svg><span>中文</span></button>
+<a class="button mini" target="_blank" rel="noopener" href="assets/spectral-shortcut.pdf"><svg><use href="#paper"/></svg><span data-zh="论文 PDF">Paper PDF</span></a>
+<button id="menuToggle" aria-controls="links" aria-label="Menu" aria-expanded="false"><svg><use href="#menu"/></svg></button></div>
+</div></header>
+<main>
+<section class="hero" id="overview">
+<div class="hero-copy">
+<div class="eyebrow over" data-zh="端到端潜空间扩散">End-to-end latent diffusion</div>
+<h1>The <span>Spectral Shortcut</span> Trap</h1>
+<p class="subtitle" data-zh="为什么端到端潜空间扩散降低了损失，却让生成质量变差？">Why End-to-End Latent Diffusion Lowers Loss but Hurts Generation</p>
+<ul class="authors" aria-label="Authors"><li>Yigui Feng</li><li>Mingzhe Liu</li><li>Junhan Sun</li><li>Yaojie Shen</li><li>Zhengxian Chen</li></ul>
+</div>
+<div class="art">
+<canvas id="beam" role="img" aria-label="A blue cloud narrows into a thin orange band, then expands into a teal cloud after recoloring."></canvas>
+<div class="annotations"><span class="blue" data-zh="停止梯度">Stop-gradient</span><span class="orange" data-zh="谱塌缩">Spectral collapse</span><span class="green" data-zh="重着色">Recolored</span></div>
+<button class="motion icon" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
+</div>
+<div class="hero-actions">
+<a class="button primary" href="https://arxiv.org/abs/2612.44225" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>arXiv</a>
+<a class="button" href="https://github.com/yigfeng/SST/tree/main" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a>
+<button class="button" id="watch"><svg><use href="#play"/></svg><span data-zh="观看视频">Watch video</span><small>2:08</small></button>
+<a class="button" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
+</div>
+<div class="metrics wrap">
+<div><b class="blue">7.2×</b><span data-zh="流匹配损失降低倍数">Lower flow loss</span></div>
+<div><b class="orange">+30.16</b><span data-zh="FID-50K 上升点数">Increase in FID-50K</span></div>
+<div><b class="orange">99.1%</b><span data-zh="第一主成分方差占比">Variance in one direction</span></div>
+<div><b class="green">58.45%</b><span data-zh="重着色弥合的 FID 差距">FID gap closed by recoloring</span></div>
+</div>
+</section>
+<section id="film" class="chapter"><div class="wrap">
+<div class="section-title"><div><div class="eyebrow" data-zh="研究视频">Research film</div>
+<h2 data-zh="损失更低，图像更差？">Lower loss, worse images?</h2></div>
+<div class="switch" id="video-mode"><button data-mode="film" aria-pressed="true" data-zh="完整解说 · 2:08">Overview · 2:08</button><button data-mode="teaser" aria-pressed="false" data-zh="短片 · 0:36">Teaser · 0:36</button></div></div>
+<div class="media">
+<div class="player"><video id="movie" playsinline controls preload="metadata" poster="assets/film.png" aria-label="The spectral shortcut trap, narrated in English"><source src="assets/overview.mp4" type="video/mp4"></video><button id="bigplay" hidden aria-label="Play video"><svg><use href="#play"/></svg></button></div>
+<div id="chapters"></div></div>
+<div class="moviefoot"><span id="edition" data-zh="英文旁白 · 中英文字幕">English narration · English and Chinese subtitles</span>
+<a download id="save-film" href="assets/overview.mp4"><svg><use href="#file"/></svg><span data-zh="下载视频">Download video</span></a></div>
+<div class="abstract"><h3 data-zh="摘要">Abstract</h3><div>
+<p data-zh="当流匹配的梯度回传到编码器时，生成模型可以通过改变潜空间坐标，让自己的训练任务变得更容易。在 ImageNet-1k 上，损失从 0.929 降至 0.128，图像质量指标 FID 却从 38.07 恶化到 68.23。">When flow-matching gradients reach the encoder, it can make the prediction task easier by changing the coordinates of the latent space. On ImageNet-1k, the loss drops from 0.929 to 0.128, yet FID worsens from 38.07 to 68.23.</p>
+<p data-zh="我们冻结同一个变分自编码器（VAE），只通过可逆变换调整潜变量的协方差谱。重建结果与互信息保持不变，FID 差距却缩小了 58.45%。这说明几何变化足以解释相当一部分生成质量损伤。">We freeze the same variational autoencoder (VAE) and change the latent covariance spectrum with an invertible map. Reconstruction and mutual information stay fixed, yet the FID gap shrinks by 58.45%. Geometry alone accounts for much of the damage.</p></div></div>
+</div></section>
+<section id="geometry" class="chapter alt"><div class="wrap">
+<div class="eyebrow" data-zh="交互实验 · 谱塌缩">Interactive experiment · Spectral collapse</div>
+<h2 data-zh="当方差集中在一个方向">When one direction takes over</h2>
+<p class="lead" data-zh="拖动滑块，改变传回编码器的梯度比例 α。五个位置对应五组实测协方差谱。拖转点云可以从不同角度查看变化。">Change the fraction α of the flow gradient that reaches the encoder. Each stop uses a measured covariance spectrum. Drag the cloud to rotate it.</p>
+<div class="lab frame">
+<div class="stage"><div class="stagebar"><span data-zh="主成分投影 · 示意">Principal components · Illustration</span><button class="icon reset" title="Reset view" aria-label="Reset view"><svg><use href="#rotate"/></svg></button></div><canvas id="cloud" role="img" aria-label="Draggable covariance ellipsoid in principal components 1, 2 and 4"></canvas>
+<div class="slide"><label for="dose"><span data-zh="编码器反馈">Encoder feedback</span> <strong id="alpha"></strong></label><input type="range" id="dose" min="0" max="4" step="1" value="2"><div id="stops"></div></div></div>
+<div class="spectrum"><h3 data-zh="各主成分的方差占比">Variance by component</h3>
+<div id="pcbars"></div><div class="readouts" aria-live="polite"><div><span data-zh="有效秩">Effective rank</span><b id="rank"></b></div><div><span data-zh="高斯流风险">Gaussian risk</span><b id="risk"></b></div></div>
+<p class="explain" id="annotation"></p></div></div>
+<div class="note" data-zh="在 ImageNet-1k 上对 12.8 万张图片进行测量，使用四通道 SD-VAE。示意粒子沿主成分 1、2、4 缩放，轴长与对应特征值的平方根成正比。">Four-channel SD-VAE, measured on 128,000 ImageNet-1k images. The particles are illustrative. The three axes scale with the square roots of eigenvalues 1, 2 and 4.</div>
+<details class="proof"><summary data-zh="为什么谱塌缩会降低损失？">Why does spectral collapse lower the loss?</summary><div class="math"><div>ℛ<sub>FM</sub>(λ) = (π/2) ∑<sub>i</sub> √λ<sub>i</sub></div><p data-zh="对于高斯潜变量，最优流匹配风险与特征值平方根之和成正比。在总方差固定时，平方根的严格凹性意味着把方差进一步集中到大特征值上会降低风险。上面的高斯风险按总方差为 4 计算，和实测训练损失使用不同的尺度。">For Gaussian latents, the optimal flow-matching risk is proportional to the sum of the square roots of the eigenvalues. The square root is strictly concave, so moving variance from a smaller eigenvalue to a larger one lowers this risk. The explorer fixes total variance at four. Its theoretical risk and the measured training loss have different scales.</p></div></details>
+</div></section>
+<section id="method" class="chapter"><div class="wrap">
+<div class="eyebrow" data-zh="可逆干预">Reversible intervention</div><h2 data-zh="冻结 VAE，只改变潜空间坐标">Same VAE, different coordinates</h2>
+<p class="lead" data-zh="冻结编码器和解码器，将塌缩的潜变量重着色到停止梯度时的参考协方差。用新坐标训练生成器，解码前逆变换。">Freeze the encoder and decoder. Match the latent covariance to the stop-gradient reference, train a new generator in those coordinates, then invert the map before decoding.</p>
+<div class="map frame"><div class="maptop"><span class="orange" data-zh="塌缩的潜变量">Collapsed latents</span><span class="green" data-zh="重着色坐标">Recolored coordinates</span></div>
+<canvas id="transform" role="img" aria-label="A flattened distribution expands as the invertible map restores the reference spectrum"></canvas>
+<div class="mapbottom"><span>99.1% <small>PC 1</small></span><i>T</i><span>48.8% <small>PC 1</small></span></div>
+</div>
+<div class="method-note"><h3 data-zh="可逆，意味着什么？">What stays fixed?</h3><p data-zh="只要在解码前撤销变换，同一个潜变量就会产生完全一样的重建结果。可逆变换也保留输入与潜变量的互信息。因此，即使生成质量恢复，编码器本身也没有获得任何新信息。">Undoing the map returns exactly the same latent to the decoder. The reconstructed image stays identical, and a bijection preserves mutual information with the input. The generator can improve without the encoder learning anything new.</p></div>
+</div></section>
+<section id="results" class="chapter alt"><div class="wrap">
+<div class="eyebrow" data-zh="实验结果 · ImageNet-1k">Results · ImageNet-1k</div>
+<h2 data-zh="损失和生成质量走向相反方向">Loss and quality move apart</h2>
+<p class="lead" data-zh="在相同训练预算下对比三组实验。查看 40 万步的训练轨迹，或切换到最终评测，比较 FID 和 DINOv2-L 距离。">Compare three training conditions through 400,000 steps. Switch from the loss curves to the final evaluations to see which model generates better images.</p>
+<div class="frame chart">
+<div class="chartbar"><div class="switch" id="metric"><button data-mode="loss" aria-pressed="true" data-zh="训练损失">Flow loss</button><button data-mode="fid" aria-pressed="false">FID-50K</button><button data-mode="dino" aria-pressed="false">DINOv2-L</button></div>
+<div class="switch" id="intensity"><button data-mode="mild" aria-pressed="false">α = 0.1</button><button data-mode="full" aria-pressed="true">α = 1</button></div></div>
+<div id="scores"></div><div id="plot"></div><div id="scrub"><label for="step" data-zh="训练步数">Training step</label><input type="range" min="1" max="400" step="1" id="step" value="400"><output for="step">400k</output></div>
+<p id="finding" aria-live="polite"></p>
+</div>
+<div class="moviefoot"><span data-zh="SiT-B/2 · 三组配对随机种子均值 · 各指标均越低越好">SiT-B/2 · Means over three paired seeds · Lower is better</span><a href="assets/measurements.json" download><svg><use href="#file"/></svg><span data-zh="下载数据">Download data</span></a></div>
+<div class="section-title more"><h3 data-zh="几何变化能解释多少损伤？">How much does geometry explain?</h3><div class="switch" id="series"><button data-mode="shares" aria-pressed="true" data-zh="跨数据集">Datasets</button><button data-mode="factorial" aria-pressed="false" data-zh="架构与目标">Architectures</button></div></div>
+<p class="lead" id="result-info"></p><div id="table"></div><p class="note" id="caveat"></p>
+</div></section>
+<section id="citation" class="chapter"><div class="wrap">
+<div class="eyebrow" data-zh="论文与引用">Paper and citation</div>
+<div class="section-title"><h2>BibTeX</h2><button id="copy-cite" class="button"><svg><use href="#copy"/></svg><span data-zh="复制引用">Copy citation</span></button></div>
+<pre class="frame"><code id="cite">@misc{feng2026spectralshortcuttrap,
+  title         = {The Spectral Shortcut Trap: Why End-to-End Latent Diffusion
+                   Lowers Loss but Hurts Generation},
+  author        = {Yigui Feng and Mingzhe Liu and Junhan Sun and
+                   Yaojie Shen and Zhengxian Chen},
+  year          = {2026},
+  eprint        = {2612.44225},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.44225}
+}</code></pre>
+<p class="note resources"><a href="https://arxiv.org/abs/2612.44225" target="_blank" rel="noopener">arXiv:2612.44225</a><a href="assets/spectral-shortcut.pdf" target="_blank" rel="noopener" data-zh="论文 PDF">Paper PDF</a><a href="https://github.com/yigfeng/SST/tree/main" target="_blank" rel="noopener">GitHub</a></p>
+</div></section></main>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/spectrum.svg" alt="" width="36" height="30">Spectral Shortcut</a><a href="https://arxiv.org/abs/2612.44225" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/yigfeng/SST/tree/main" target="_blank" rel="noopener">GitHub</a><a href="#overview" data-zh="回到顶部">Back to top</a></div></footer>
+</body></html>
