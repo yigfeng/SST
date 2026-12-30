@@ -1,0 +1,108 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.983
+Imagine training a model to generate images.
+
+00:00:04.490 --> 00:00:07.124
+The loss falls by a factor of seven.
+
+00:00:08.280 --> 00:00:10.458
+So why do the images get worse?
+
+00:00:11.590 --> 00:00:14.064
+We call this the spectral shortcut trap.
+
+00:00:16.440 --> 00:00:20.445
+An encoder turns each image
+into a set of coordinates.
+
+00:00:20.500 --> 00:00:23.444
+A diffusion model learns to generate them.
+
+00:00:23.880 --> 00:00:27.408
+Normally, its gradients stop at the encoder.
+
+00:00:27.910 --> 00:00:30.739
+What happens if we let that feedback through?
+
+00:00:32.420 --> 00:00:35.834
+We trained on ImageNet for 400,000 steps.
+
+00:00:36.170 --> 00:00:40.411
+With feedback, the flow loss fell by 86%.
+
+00:00:40.500 --> 00:00:43.447
+But FID, where lower is better,
+
+00:00:43.860 --> 00:00:46.766
+jumped from 38 to 68.
+
+00:00:48.350 --> 00:00:51.828
+As feedback grows, one direction takes over.
+
+00:00:52.230 --> 00:00:57.279
+Its share of the variance
+rises from 49% to 99%.
+
+00:00:57.650 --> 00:00:59.969
+Even with total variance fixed,
+
+00:01:00.120 --> 00:01:03.293
+this lowers the optimal
+loss in a Gaussian model.
+
+00:01:04.470 --> 00:01:08.342
+Did the encoder lose information,
+or did the coordinates change?
+
+00:01:08.890 --> 00:01:11.175
+We freeze the encoder and decoder.
+
+00:01:11.980 --> 00:01:15.526
+We recolor the coordinates
+and train a new generator.
+
+00:01:15.910 --> 00:01:18.855
+Before decoding, we reverse
+the transformation.
+
+00:01:20.390 --> 00:01:23.729
+This preserves both information
+and reconstruction.
+
+00:01:24.080 --> 00:01:28.868
+Yet FID drops from 68 to just over 50.
+
+00:01:29.350 --> 00:01:31.440
+Changing the geometry alone closes
+
+00:01:31.500 --> 00:01:35.365
+58.45% of the gap.
+
+00:01:36.390 --> 00:01:39.325
+We also compared real and generated images
+
+00:01:39.380 --> 00:01:42.869
+using DINOv2-L features.
+
+00:01:43.380 --> 00:01:46.795
+Across two datasets and
+different autoencoders,
+
+00:01:46.850 --> 00:01:51.098
+recoloring closed roughly half
+to four fifths of that gap.
+
+00:01:52.660 --> 00:01:54.466
+Some of the damage remains.
+
+00:01:55.630 --> 00:01:58.827
+A lower loss can mean the
+encoder made the task easier,
+
+00:01:58.950 --> 00:02:00.902
+even as image quality fell.
+
+00:02:02.670 --> 00:02:05.835
+To catch the shortcut,
+check the geometry, too.
