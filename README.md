@@ -9,5 +9,5 @@
 </p>
 
 <p align="center">
-  For details, visit the <a href="https://spectral-shortcut-trap.yigfeng.chatgpt.site"><strong>🌐 Project Page</strong></a>.
+  For details, visit the <a href="https://yigfeng.github.io/SST/"><strong>🌐 Project Page</strong></a>.
 </p>
